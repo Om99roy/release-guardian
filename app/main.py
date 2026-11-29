@@ -4,6 +4,7 @@ from fastapi.middleware.cors import CORSMiddleware
 import httpx
 from app.integrations.flagsmith import list_features
 from app.integrations.flagsmith import (
+    list_features,
     evaluate_flags,
     get_projects
 )
@@ -11,27 +12,24 @@ from app.integrations.flagsmith import (
 
 # Intialize the app method
 
+from app.integrations.flagsmith import (
+    list_features,
+    evaluate_flags,
+    get_projects,
+)
+
 app = FastAPI(
     title="Release Guardian",
     description="AI-powered release intelligence and feature-flag automation",
     version="0.1.0"
 )
 
-#allowed_origins = [
- #   origin.strip().rstrip("/")
-  #  for origin in os.getenv(
-   #     "ALLOWED_ORIGINS",
-    #    "http://localhost:5173," 
-     #   "http://localhost:5174"
-    #).split(",")
-    #if origin.strip()
-#]
+# CORS configuration
 origins = [
     "https://release-guardian-ui.onrender.com",
     "http://localhost:5173",
     "http://127.0.0.1:5173",
 ]
-
 
 app.add_middleware(
     CORSMiddleware,
