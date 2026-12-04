@@ -25,3 +25,14 @@ build/
 
 # VS Code settings
 .vscode/
+
+# Node.js
+node_modules/
+**/node_modules/
+
+# Vite build output
+frontend/dist/
+
+# Frontend environment secrets
+frontend/.env
+frontend/.env.local

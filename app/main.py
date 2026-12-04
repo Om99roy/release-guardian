@@ -1,7 +1,10 @@
+import os
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 import httpx
 from app.integrations.flagsmith import list_features
 from app.integrations.flagsmith import (
+    list_features,
     evaluate_flags,
     get_projects
 )
@@ -9,9 +12,35 @@ from app.integrations.flagsmith import (
 
 # Intialize the app method
 
-app = FastAPI()
+from app.integrations.flagsmith import (
+    list_features,
+    evaluate_flags,
+    get_projects,
+)
+
+app = FastAPI(
+    title="Release Guardian",
+    description="AI-powered release intelligence and feature-flag automation",
+    version="0.1.0"
+)
+
+# CORS configuration
+origins = [
+    "https://release-guardian-ui.onrender.com",
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+]
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=origins,
+    allow_credentials=False,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 @app.get("/health")
+@app.get('/api/health')
 def health():
     return {
         "status": "healthy",
